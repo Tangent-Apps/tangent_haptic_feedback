@@ -1,0 +1,25 @@
+name: tangent_haptic_feedback
+description: A powerful, type-safe haptic feedback library for iOS using Core Haptics. Create custom haptic patterns with parameter curves.
+version: 0.0.1
+homepage: https://github.com/Tangent-Apps/tangent_haptic_feedback
+repository: https://github.com/Tangent-Apps/tangent_haptic_feedback
+issue_tracker: https://github.com/Tangent-Apps/tangent_haptic_feedback/issues
+
+environment:
+  sdk: ^3.9.2
+  flutter: '>=3.3.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+
+flutter:
+  plugin:
+    platforms:
+      ios:
+        pluginClass: TangentHapticFeedbackPlugin
