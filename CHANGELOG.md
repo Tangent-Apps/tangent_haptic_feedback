@@ -1,3 +1,15 @@
+## 0.0.2
+
+### Fixes
+
+- **iOS**: Fixed continuous parameter curves double-offsetting delayed events.
+  Control points were offset by the event's `relativeTime` while the parameter
+  curve already carried that `relativeTime`, so a continuous event with a
+  non-zero delay (e.g. the second half of a chained `fadeIn().then(fadeOut())`)
+  played at twice its intended start time.
+- Fixed `HapticPattern.single` discarding its event (the pattern was always
+  empty). It now correctly contains the provided event.
+
 ## 0.0.1
 
 Initial release of TangentHapticFeedback.

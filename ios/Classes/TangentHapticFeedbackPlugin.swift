@@ -190,10 +190,13 @@ public class TangentHapticFeedbackPlugin: NSObject, FlutterPlugin {
                   let value = point["value"] else {
                 return nil
             }
-            // time is 0-1 relative to event duration
-            let absoluteTime = relativeTime + (time * duration)
+            // `time` is 0-1 relative to the event duration. A ControlPoint's
+            // relativeTime is measured from the parameter curve's own
+            // relativeTime, so it must NOT include `relativeTime` again —
+            // doing so double-offsets delayed continuous events.
+            let pointTime = time * duration
             return CHHapticParameterCurve.ControlPoint(
-                relativeTime: absoluteTime,
+                relativeTime: pointTime,
                 value: Float(value)
             )
         }

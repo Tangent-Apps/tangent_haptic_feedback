@@ -14,7 +14,7 @@ class HapticPattern {
   const HapticPattern(this.events);
 
   /// Creates a pattern with a single event.
-  const HapticPattern.single(HapticEvent event) : events = const [];
+  HapticPattern.single(HapticEvent event) : events = [event];
 
   /// Empty pattern (no-op).
   static const empty = HapticPattern([]);
